@@ -274,6 +274,11 @@ class ModernLandingPage {
             });
         });
     }
+    // setInterval(() => {
+    //     const now = new Date();
+    //     document.getElementById("time-display").textContent =
+    //         now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    //     }, 1000);
 
     setupActiveNavigation() {
         const sections = document.querySelectorAll('section[id], div[id]');

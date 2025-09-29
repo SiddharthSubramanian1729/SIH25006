@@ -1,3 +1,23 @@
+/* Light mode overrides for case modal/dialog */
+.case-modal, .modal, .dialog {
+  background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 60%, #dbeafe 100%) !important;
+  color: #222 !important;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(79, 70, 229, 0.10), 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid #e0e7ff;
+}
+.case-modal input, .case-modal textarea, .modal input, .modal textarea, .dialog input, .dialog textarea {
+  background: #f8fafc !important;
+  color: #222 !important;
+  border: 1px solid #e5e7eb;
+}
+.case-modal label, .modal label, .dialog label {
+  color: #222 !important;
+}
+.case-modal .btn, .modal .btn, .dialog .btn {
+  background: #2563eb;
+  color: #fff;
+}
 :root {
   /* Primitive Color Tokens */
   --color-white: rgba(255, 255, 255, 1);
@@ -1447,8 +1467,10 @@ body {
 }
 
 .modal-content {
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 60%, #dbeafe 100%) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 32px rgba(79, 70, 229, 0.10), 0 2px 8px rgba(0,0,0,0.06) !important;
+  border: 1px solid #e0e7ff !important;
   width: 100%;
   max-width: 400px;
   max-height: 90vh;
@@ -1465,7 +1487,7 @@ body {
 
 .modal-header h3 {
   margin: 0;
-  color: var(--medical-blue);
+  color: #2563eb !important;
 }
 
 .modal-close {
@@ -1479,13 +1501,14 @@ body {
 
 .modal-body {
   padding: var(--space-16);
+  color: #222 !important;
 }
 
 .modal-footer {
   display: flex;
   gap: var(--space-8);
   padding: var(--space-16);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid #e0e7ff !important;
 }
 
 .modal-footer .btn {
@@ -1542,6 +1565,66 @@ body {
 }
 
 /* MODERN ENHANCEMENTS - VET MOBILE APP */
+/* Received Images & AI Reports Section */
+.received-images-reports {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-8, #e0f7fa);
+  border-radius: 14px;
+  border: 1px dashed #06b6d4;
+  margin: 12px 0;
+  padding: 18px 12px;
+}
+.diagnostics-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.placeholder-text {
+  color: #2563eb;
+  font-size: 1.08rem;
+  text-align: center;
+  opacity: 0.7;
+}
+/* Container for bottom center fab in cases tab */
+.fab-bottom-center-container {
+  position: absolute;
+  left: 55%; 
+  transform: translateX(-50%);
+  bottom: 24px;
+  display: flex;
+  justify-content: flex-start;
+  pointer-events: none;
+  z-index: 1200;
+}
+.fab-bottom-center {
+  pointer-events: auto;
+}
+/* Floating Add Case Button Bottom Center */
+.fab-bottom-center {
+  background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(6,182,212,0.18), 0 1.5px 6px rgba(37,99,235,0.10);
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.fab-bottom-center:active {
+  box-shadow: 0 2px 8px rgba(6,182,212,0.12);
+}
 
 /* Enhanced App Container */
 .app-container {

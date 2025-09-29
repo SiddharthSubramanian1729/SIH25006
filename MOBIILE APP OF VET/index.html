@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-color-scheme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -18,11 +18,18 @@
     <div class="app-container">
         <!-- Header -->
         <header class="app-header">
-            <div class="header-content">
+            <div class="header-content" style="display:flex;flex-direction:column;align-items:flex-start;">
                 <h1 class="app-title">VetCare</h1>
-                <div class="header-info">
-                    <span class="date">Saturday, Sep 06, 2025</span>
-                    <span class="weather">28°C <i class="fas fa-sun"></i></span>
+                <div class="phone-status-bar" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:6px 0 0 0;font-family:'Inter',sans-serif;font-size:15px;letter-spacing:0.02em;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <i class="fas fa-signal" title="Mobile Signal" style="color:#222;font-size:18px;"></i>
+                        <i class="fas fa-wifi" title="WiFi" style="color:#2563eb;font-size:18px;"></i>
+                    </div>
+                    <div id="status-time" style="font-weight:500;color:#222;">09:41</div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="color:#222;font-size:15px;">87%</span>
+                        <i class="fas fa-battery-three-quarters" title="Battery" style="color:#10b981;font-size:18px;"></i>
+                    </div>
                 </div>
             </div>
         </header>
@@ -101,9 +108,12 @@
                 <div id="cases-list" class="cases-list">
                     <!-- Cases will be populated by JS -->
                 </div>
-                <button class="fab" id="add-case-fab">
-                    <i class="fas fa-plus"></i>
-                </button>
+                <!-- Floating Add Case Button (bottom center, above diagnostics tab) -->
+                <div class="fab-bottom-center-container">
+                  <button class="fab fab-bottom-center" id="add-case-fab">
+                      <i class="fas fa-plus"></i>
+                  </button>
+                </div>
             </div>
 
             <!-- Diagnostics Tab Content -->
@@ -120,6 +130,24 @@
                     </div>
                 </div>
 
+                <!-- Received Images & AI Reports Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3><i class="fas fa-image"></i> Received Animal Images & AI Reports</h3>
+                    </div>
+                    <div class="received-images-reports">
+                        <p class="placeholder-text">No images or reports received yet.<br>When the farmer sends images, they will appear here along with the AI-generated report.</p>
+                        <div class="diagnostics-actions">
+                            <button class="btn btn--primary view-images-btn" disabled>
+                                <i class="fas fa-images"></i> View Images Sent by Farmer
+                            </button>
+                            <button class="btn btn--secondary view-report-btn" disabled>
+                                <i class="fas fa-file-medical"></i> View Disease/Problem Report
+                            </button>
+                        </div>
+                        <!-- Future: Thumbnails of received images and report summaries will be shown here -->
+                    </div>
+                </div>
                 <div class="section-card">
                     <div class="section-header">
                         <h3><i class="fas fa-camera"></i> Sample Documentation</h3>
